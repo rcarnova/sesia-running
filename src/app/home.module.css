@@ -687,3 +687,130 @@
     opacity: 0.35;
   }
 }
+
+/* ── NATALE (1 dicembre - 6 gennaio) ── */
+.heroFeste {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #fff;
+  background: #b3202c;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 4px 12px;
+  border-radius: 2px;
+  margin-bottom: 14px;
+}
+
+.nataleSection {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255,255,255,0.06) 0 2px, transparent 3px) 0 0 / 46px 46px,
+    linear-gradient(160deg, #0f2f55 0%, var(--sr-blue) 100%);
+  padding: 4rem 2rem 3.5rem;
+  text-align: center;
+  border-top: 3px solid #b3202c;
+  color: #fff;
+}
+
+.nataleLabel {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--sr-aqua);
+  margin-bottom: 6px;
+}
+
+.nataleTitle {
+  font-family: var(--font-display);
+  font-size: 44px;
+  letter-spacing: 2px;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.nataleSub {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: #cfe3f2;
+  margin-bottom: 2rem;
+}
+
+.nataleGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  max-width: 900px;
+  margin: 0 auto 2rem;
+  text-align: left;
+}
+
+.nataleCard {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-left: 4px solid var(--sr-green);
+  border-radius: 2px;
+  padding: 16px 18px;
+}
+
+.nataleCardNostra {
+  background: #fff;
+  color: var(--sr-black);
+  border-left-color: #b3202c;
+}
+
+.nataleBadge {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #fff;
+  background: #b3202c;
+  padding: 2px 8px;
+  border-radius: 2px;
+  margin-bottom: 8px;
+}
+
+.nataleData {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sr-aqua);
+  margin-bottom: 4px;
+}
+.nataleCardNostra .nataleData { color: var(--sr-blue); }
+
+.nataleNome {
+  font-family: var(--font-display);
+  font-size: 24px;
+  letter-spacing: 1px;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+.nataleCardNostra .nataleNome { color: var(--sr-blue); }
+
+.nataleLuogo {
+  font-family: var(--font-body);
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.nataleCta {
+  display: inline-block;
+  background: #b3202c;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 15px;
+  letter-spacing: 1px;
+  padding: 12px 28px;
+  border-radius: 2px;
+}
+.nataleCta:hover { background: var(--sr-green); }
+
+@media (max-width: 600px) {
+  .nataleTitle { font-size: 34px; }
+}

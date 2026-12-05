@@ -1,0 +1,30 @@
+/* src/app/components/Neve.module.css */
+.neve {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90; /* sotto la nav fissa della home (100) */
+  overflow: hidden;
+}
+
+.fiocco {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 4px rgba(90, 180, 214, 0.6);
+  animation-name: cade;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes cade {
+  0%   { transform: translate3d(0, -12px, 0); opacity: 0; }
+  10%  { opacity: 1; }
+  100% { transform: translate3d(var(--deriva), 105vh, 0); opacity: 0.2; }
+}
+
+/* chi ha chiesto meno animazioni non vede la neve */
+@media (prefers-reduced-motion: reduce) {
+  .neve { display: none; }
+}

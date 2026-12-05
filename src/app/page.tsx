@@ -5,6 +5,9 @@ import Image from 'next/image'
 import Link from 'next/link'
 import styles from './home.module.css'
 import ScrollReveal from './ScrollReveal'
+import { isNatale } from '@/lib/stagionale'
+import { catalogoPerAnno } from '@/lib/catalogo'
+import { formattaData } from '@/lib/ricorrenza'
 
 export const dynamic = 'force-dynamic'
 
@@ -19,6 +22,17 @@ export default function HomePage() {
     }
   }
   const randomPhotoSrc = allPhotos[Math.floor(Math.random() * allPhotos.length)] ?? '/logo.png'
+
+  // Versione natalizia: dal 1° dicembre al 6 gennaio
+  const natale = isNatale()
+  const oggi = new Date().toISOString().slice(0, 10)
+  const anno = Number(oggi.slice(0, 4))
+  const gareNatale = natale
+    ? catalogoPerAnno(anno)
+        .filter((g) => g.previsione && g.previsione >= oggi && g.previsione.slice(5, 7) === '12')
+        // prima la gara che organizziamo noi, poi le altre in ordine di data
+        .sort((a, b) => (a.sesia === 'organizza' ? 0 : 1) - (b.sesia === 'organizza' ? 0 : 1) || (a.previsione! < b.previsione! ? -1 : 1))
+    : []
 
   return (
     <>
@@ -56,6 +70,7 @@ export default function HomePage() {
           <div className={styles.heroImageOverlay} />
         </div>
         <div className={styles.heroContent}>
+          {natale && <p className={styles.heroFeste}>🎄 Buone feste dalla Sesia Running</p>}
           <p className={styles.heroEyebrow}>A.S.D. Sesia Running Vercelli</p>
           <h1 className={styles.heroHeadline}>
             <span>CORRI.</span>
@@ -183,6 +198,34 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* CORSE DI NATALE */}
+      {natale && gareNatale.length > 0 && (
+        <section className={styles.nataleSection}>
+          <div className={styles.reveal}>
+            <p className={styles.nataleLabel}>Dicembre {anno}</p>
+            <h2 className={styles.nataleTitle}>LE CORSE DI NATALE</h2>
+            <p className={styles.nataleSub}>Chiudiamo l&apos;anno di corsa: gli appuntamenti per salutare il {anno} insieme.</p>
+          </div>
+          <div className={`${styles.nataleGrid} ${styles.reveal}`}>
+            {gareNatale.map((g) => {
+              const nostra = g.sesia === 'organizza'
+              const certa = g.affidabilitaCalcolata === 'confermata' || g.affidabilitaCalcolata === 'alta'
+              return (
+                <div key={g.id} className={`${styles.nataleCard} ${nostra ? styles.nataleCardNostra : ''}`}>
+                  {nostra && <div className={styles.nataleBadge}>LA ORGANIZZIAMO NOI</div>}
+                  <div className={styles.nataleData}>
+                    {certa ? formattaData(g.previsione!, false) : 'Dicembre · data da confermare'}
+                  </div>
+                  <div className={styles.nataleNome}>{g.nome}</div>
+                  <div className={styles.nataleLuogo}>📍 {g.luogo}</div>
+                </div>
+              )
+            })}
+          </div>
+          <Link href="/gare" className={styles.nataleCta}>TUTTE LE GARE →</Link>
+        </section>
+      )}
 
       {/* CSR27 TEASER */}
       <section className={styles.csrTeaser}>
