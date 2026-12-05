@@ -25,6 +25,8 @@ export default function HomePage() {
 
   // Versione natalizia: dal 1° dicembre al 6 gennaio
   const natale = isNatale()
+  // Sezione 'Le corse di Natale' spenta (dic 2026): troppe date ancora da confermare. Per riattivarla: true
+  const mostraCorseNatale = false
   const oggi = new Date().toISOString().slice(0, 10)
   const anno = Number(oggi.slice(0, 4))
   const gareNatale = natale
@@ -70,7 +72,7 @@ export default function HomePage() {
           <div className={styles.heroImageOverlay} />
         </div>
         <div className={styles.heroContent}>
-          {natale && <p className={styles.heroFeste}>🎄 Buone feste dalla Sesia Running</p>}
+          {natale && <p className={styles.heroFeste}>Buone feste da Sesia Running</p>}
           <p className={styles.heroEyebrow}>A.S.D. Sesia Running Vercelli</p>
           <h1 className={styles.heroHeadline}>
             <span>CORRI.</span>
@@ -200,7 +202,7 @@ export default function HomePage() {
       </section>
 
       {/* CORSE DI NATALE */}
-      {natale && gareNatale.length > 0 && (
+      {natale && mostraCorseNatale && gareNatale.length > 0 && (
         <section className={styles.nataleSection}>
           <div className={styles.reveal}>
             <p className={styles.nataleLabel}>Dicembre {anno}</p>
