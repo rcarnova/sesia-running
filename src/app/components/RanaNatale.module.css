@@ -1,0 +1,54 @@
+/* src/app/components/RanaNatale.module.css */
+/* Il "palco" attraversa lo schermo da sinistra a destra; dentro, la rana fa due salti. */
+
+.palco {
+  position: fixed;
+  left: 0;
+  bottom: 8vh;
+  z-index: 200;
+  pointer-events: none;
+  animation: attraversa 2.9s linear 0.7s both;
+}
+
+.salto {
+  animation: salta 1.4s ease-in-out 0.7s 2 both;
+}
+
+.rana {
+  display: block;
+  width: 170px;
+  height: auto;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
+}
+
+@keyframes attraversa {
+  0%   { transform: translateX(-180px); }
+  100% { transform: translateX(calc(100vw + 40px)); }
+}
+
+/* un salto: rannicchia, vola, atterra con un piccolo schiacciamento */
+@keyframes salta {
+  0%   { transform: translateY(0) scale(1, 1); }
+  12%  { transform: translateY(0) scale(1.06, 0.92); }
+  45%  { transform: translateY(-38vh) scale(0.96, 1.05) rotate(-6deg); }
+  80%  { transform: translateY(0) scale(1, 1) rotate(0deg); }
+  88%  { transform: translateY(0) scale(1.08, 0.9); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+@media (max-width: 600px) {
+  .rana { width: 100px; }
+  .palco { bottom: 6vh; }
+  @keyframes salta {
+    0%   { transform: translateY(0) scale(1, 1); }
+    12%  { transform: translateY(0) scale(1.06, 0.92); }
+    45%  { transform: translateY(-28vh) scale(0.96, 1.05) rotate(-6deg); }
+    80%  { transform: translateY(0) scale(1, 1) rotate(0deg); }
+    88%  { transform: translateY(0) scale(1.08, 0.9); }
+    100% { transform: translateY(0) scale(1, 1); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .palco { display: none; }
+}

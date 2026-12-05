@@ -5,6 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import styles from './home.module.css'
 import ScrollReveal from './ScrollReveal'
+import RanaNatale from './components/RanaNatale'
 import { isNatale } from '@/lib/stagionale'
 import { catalogoPerAnno } from '@/lib/catalogo'
 import { formattaData } from '@/lib/ricorrenza'
@@ -39,6 +40,7 @@ export default function HomePage() {
   return (
     <>
       <ScrollReveal />
+      <RanaNatale />
 
       {/* NAV */}
       <nav className={styles.nav}>
