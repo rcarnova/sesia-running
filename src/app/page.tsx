@@ -58,7 +58,6 @@ export default function HomePage() {
           <li><Link href="/societa" className={styles.navLink}>SOCIETÀ</Link></li>
           <li><Link href="/statuto" className={styles.navLink}>STATUTO</Link></li>
           <li><Link href="/gallery" className={styles.navLink}>GALLERIA</Link></li>
-          <li><Link href="/admin" className={styles.navLink}>ADMIN</Link></li>
         </ul>
       </nav>
 

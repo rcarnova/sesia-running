@@ -76,7 +76,6 @@ export default function ClassificaPage() {
           <Link href="/societa" className={styles.navLink}>Società</Link>
           <Link href="/statuto" className={styles.navLink}>Statuto</Link>
           <Link href="/gallery" className={styles.navLink}>Galleria</Link>
-          <Link href="/admin" className={styles.navLink}>Admin</Link>
         </nav>
       </header>
 

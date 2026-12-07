@@ -68,7 +68,6 @@ export default function SocietaPage() {
           <Link href="/societa"   className={`${headerStyles.navLink} ${headerStyles.navActive}`}>Società</Link>
           <Link href="/statuto"   className={headerStyles.navLink}>Statuto</Link>
           <Link href="/gallery"   className={headerStyles.navLink}>Galleria</Link>
-          <Link href="/admin"     className={headerStyles.navLink}>Admin</Link>
         </nav>
       </header>
 
