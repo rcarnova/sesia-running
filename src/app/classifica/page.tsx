@@ -137,7 +137,11 @@ export default function ClassificaPage() {
                 <th>Atleta</th>
                 <th className={styles.thCenter}>Punti</th>
                 <th className={styles.thCenter}>Gare</th>
-                <th className={styles.thCenter}>{data.ritroviConAllenamenti ? 'Ritrovi/All.' : 'Ritrovi'}</th>
+                <th className={`${styles.thCenter} ${data.ritroviConAllenamenti ? styles.thRitrovi : ''}`}>
+                  {data.ritroviConAllenamenti
+                    ? <>Ritrovi<span className={styles.thSub}>e allenam.</span></>
+                    : 'Ritrovi'}
+                </th>
                 {data.conAllenamenti && <th className={styles.thCenter}>Allen.</th>}
                 <th className={styles.thBar}>Verso {SOGLIA_GRATUITO} Pt</th>
               </tr>
