@@ -14,7 +14,7 @@ export const revalidate = 3600
 
 export const metadata: Metadata = {
   title: 'Stagione 26-27: risultati e iniziative | Sesia Running Vercelli',
-  description: 'I risultati principali, le iniziative e gli appuntamenti di solidarietà della stagione di Sesia Running Vercelli.',
+  description: 'I risultati principali e le iniziative della stagione di Sesia Running Vercelli.',
 }
 
 function Elenco({ voci, vuoto, conData }: { voci: Voce[]; vuoto: string; conData?: boolean }) {
@@ -63,7 +63,9 @@ export default async function StagionePage() {
         <span className={base.heroBadge}>STAGIONE {STAGIONE_BREVE}</span>
         <h1 className={base.heroTitle}>La nostra stagione</h1>
         <p className={base.heroSub}>
-          <a href="#risultati">{r.titoli.risultati}</a> · <a href="#iniziative">{r.titoli.iniziative}</a> · <a href="#solidarieta">{r.titoli.solidarieta}</a>
+          <a href="#risultati">{r.titoli.risultati}</a>
+          {r.colonne.iniziative && <> · <a href="#iniziative">{r.titoli.iniziative}</a></>}
+          {r.colonne.solidarieta && <> · <a href="#solidarieta">{r.titoli.solidarieta}</a></>}
         </p>
       </div>
 
@@ -79,17 +81,21 @@ export default async function StagionePage() {
           />
         </section>
 
-        <section id="iniziative" className={base.section}>
-          <h2 className={base.sectionTitle}>{r.titoli.iniziative}</h2>
-          <p className={base.intro}>I progetti su cui la società lavora in questa stagione.</p>
-          <Elenco voci={r.iniziative} vuoto="Le iniziative della stagione saranno pubblicate a breve." />
-        </section>
+        {r.colonne.iniziative && (
+          <section id="iniziative" className={base.section}>
+            <h2 className={base.sectionTitle}>{r.titoli.iniziative}</h2>
+            <p className={base.intro}>Gli appuntamenti e i progetti della società in questa stagione.</p>
+            <Elenco voci={r.iniziative} vuoto="Le iniziative della stagione saranno pubblicate a breve." />
+          </section>
+        )}
 
-        <section id="solidarieta" className={base.section}>
-          <h2 className={base.sectionTitle}>{r.titoli.solidarieta}</h2>
-          <p className={base.intro}>Gli appuntamenti benefici a cui partecipiamo come squadra.</p>
-          <Elenco voci={r.solidarieta} conData vuoto="Gli appuntamenti di solidarietà saranno pubblicati a breve." />
-        </section>
+        {r.colonne.solidarieta && (
+          <section id="solidarieta" className={base.section}>
+            <h2 className={base.sectionTitle}>{r.titoli.solidarieta}</h2>
+            <p className={base.intro}>Gli appuntamenti benefici a cui partecipiamo come squadra.</p>
+            <Elenco voci={r.solidarieta} conData vuoto="Gli appuntamenti di solidarietà saranno pubblicati a breve." />
+          </section>
+        )}
       </div>
     </div>
   )

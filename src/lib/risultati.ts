@@ -13,12 +13,14 @@ export type Risultati = {
   risultati: Voce[]
   solidarieta: Voce[]
   titoli: { iniziative: string; risultati: string; solidarieta: string }
+  colonne: { iniziative: boolean; risultati: boolean; solidarieta: boolean } // quali colonne esistono nel foglio
   disponibile: boolean
 }
 
 const VUOTO: Risultati = {
   iniziative: [], risultati: [], solidarieta: [],
   titoli: { iniziative: 'Iniziative', risultati: 'Risultati principali', solidarieta: 'Solidarietà' },
+  colonne: { iniziative: true, risultati: true, solidarieta: false },
   disponibile: false,
 }
 
@@ -92,6 +94,7 @@ export async function fetchRisultati(): Promise<Risultati> {
         risultati: cR >= 0 ? titoloLeggibile(intest[cR], VUOTO.titoli.risultati) : VUOTO.titoli.risultati,
         solidarieta: cS >= 0 ? titoloLeggibile(intest[cS], VUOTO.titoli.solidarieta) : VUOTO.titoli.solidarieta,
       },
+      colonne: { iniziative: cI >= 0, risultati: cR >= 0, solidarieta: cS >= 0 },
       disponibile: true,
     }
   } catch (err) {
