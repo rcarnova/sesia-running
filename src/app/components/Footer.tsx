@@ -23,6 +23,7 @@ export default function Footer() {
           Instagram
         </a>
         <a href="/statuto" className={styles.social}>Statuto</a>
+        <a href="/privacy" className={styles.social}>Privacy</a>
       </div>
     </footer>
   )
