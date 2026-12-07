@@ -38,6 +38,7 @@ export default function GarePage() {
         <nav className={headerStyles.nav}>
           <Link href="/" className={headerStyles.navLink}>Home</Link>
           <Link href="/classifica" className={headerStyles.navLink}>Classifica</Link>
+          <Link href="/stagione" className={headerStyles.navLink}>Stagione</Link>
           <Link href="/gare" className={`${headerStyles.navLink} ${headerStyles.navActive}`}>Gare</Link>
           <Link href="/circuito" className={headerStyles.navLink}>Circuito</Link>
           <Link href="/regole" className={headerStyles.navLink}>Regole</Link>

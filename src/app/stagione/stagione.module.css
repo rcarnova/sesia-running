@@ -1,0 +1,21 @@
+/* src/app/stagione/stagione.module.css
+   Lo stile di base (hero, sezioni, schede) è condiviso con la pagina Società. */
+
+.dettaglio {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: #2a4a6a;
+  line-height: 1.4;
+  margin-top: 6px;
+}
+
+.vuoto {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: #5a7a9a;
+  background: #fff;
+  border-left: 4px solid var(--sr-aqua);
+  padding: 14px 18px;
+  border-radius: 2px;
+  max-width: 640px;
+}

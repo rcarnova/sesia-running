@@ -69,6 +69,7 @@ export default function ClassificaPage() {
         <nav className={styles.nav}>
           <Link href="/" className={styles.navLink}>Home</Link>
           <Link href="/classifica" className={`${styles.navLink} ${styles.navActive}`}>Classifica</Link>
+          <Link href="/stagione" className={styles.navLink}>Stagione</Link>
           <Link href="/gare" className={styles.navLink}>Gare</Link>
           <Link href="/circuito"   className={styles.navLink}>Circuito</Link>
           <Link href="/regole" className={styles.navLink}>Regole</Link>

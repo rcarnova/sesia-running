@@ -51,6 +51,7 @@ export default function HomePage() {
         <ul className={styles.navLinks}>
           <li><Link href="/" className={`${styles.navLink} ${styles.navActive}`}>HOME</Link></li>
           <li><Link href="/classifica" className={styles.navLink}>CLASSIFICA</Link></li>
+          <li><Link href="/stagione" className={styles.navLink}>STAGIONE</Link></li>
           <li><Link href="/gare" className={styles.navLink}>GARE</Link></li>
           <li><Link href="/circuito"   className={styles.navLink}>CIRCUITO</Link></li>
           <li><Link href="/regole" className={styles.navLink}>REGOLE</Link></li>

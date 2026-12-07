@@ -9,5 +9,6 @@ export async function POST(req: NextRequest) {
   }
   revalidatePath('/api/classifica')
   revalidatePath('/')
+  revalidatePath('/stagione')
   return NextResponse.json({ revalidated: true })
 }
