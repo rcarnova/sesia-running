@@ -30,13 +30,26 @@ export async function fetchClassificaFromDrive(): Promise<Classifica> {
     const ws = wb.Sheets[wb.SheetNames[0]]
     const rows = XLSX.utils.sheet_to_json(ws, { defval: 0 }) as Record<string, unknown>[]
 
+    // Intestazioni riconosciute per parola chiave, così una piccola modifica nel foglio
+    // (es. "NUMERO RITROVI" -> "NUMERO RITROVI/ALLENAMENTI") non azzera la colonna.
+    const chiavi = Object.keys(rows[0] ?? {})
+    const norm = (k: string) => k.toLowerCase()
+    const trova = (test: (k: string) => boolean) => chiavi.find((k) => test(norm(k)))
+    const kNome = trova((k) => k.startsWith('nome'))
+    const kPunti = trova((k) => k.includes('punti'))
+    const kGare = trova((k) => k.includes('gare'))
+    const kRitrovi = trova((k) => k.includes('ritrov'))
+    const kAllenamenti = trova((k) => k.includes('allenament') && !k.includes('ritrov'))
+    const ritroviConAllenamenti = !!kRitrovi && norm(kRitrovi).includes('allenament')
+    const num = (row: Record<string, unknown>, k?: string) => (k ? Number(row[k] ?? 0) || 0 : 0)
+
     const atleti = rows
       .map((row) => ({
-        nome: String(row['Nome'] ?? row['nome'] ?? row['Nome Classifica'] ?? '').trim(),
-        punti: Number(row['Punti'] ?? row['PUNTI'] ?? 0),
-        gare: Number(row['Numero Gare'] ?? row['Gare'] ?? row['NUMERO GARE'] ?? 0),
-        ritrovi: Number(row['Numero Ritrovi'] ?? row['Ritrovi'] ?? row['NUMERO RITROVI'] ?? 0),
-        allenamenti: Number(row['Numero Allenamenti'] ?? row['Allenamenti'] ?? row['NUMERO ALLENAMENTI'] ?? 0),
+        nome: String(kNome ? row[kNome] ?? '' : '').replace(/\s+/g, ' ').trim(),
+        punti: num(row, kPunti),
+        gare: num(row, kGare),
+        ritrovi: num(row, kRitrovi),
+        allenamenti: num(row, kAllenamenti),
       }))
       .filter((a) => a.nome.length > 0)
 
@@ -45,14 +58,13 @@ export async function fetchClassificaFromDrive(): Promise<Classifica> {
     // Tab appena creato: ci sono solo i nomi, nessun punto ancora assegnato.
     if (atleti.every((a) => a.punti === 0)) return VUOTA
 
-    const conAllenamenti = rows.some((r) =>
-      ['Numero Allenamenti', 'Allenamenti', 'NUMERO ALLENAMENTI'].some((k) => k in r))
+    const conAllenamenti = !!kAllenamenti
 
     const aggiornatoIl = new Date().toLocaleDateString('it-IT', {
       day: '2-digit', month: '2-digit', year: 'numeric',
     })
 
-    return { atleti, aggiornatoIl, stagione: STAGIONE, conAllenamenti }
+    return { atleti, aggiornatoIl, stagione: STAGIONE, conAllenamenti, ritroviConAllenamenti }
   } catch (err) {
     console.error('Drive fetch failed, using default data:', err)
     return { ...VUOTA, inPartenza: false, nonDisponibile: true }

@@ -111,7 +111,7 @@ export default function ClassificaPage() {
         >
           <option value="punti">Per punti</option>
           <option value="gare">Per gare</option>
-          <option value="ritrovi">Per ritrovi</option>
+          <option value="ritrovi">{data?.ritroviConAllenamenti ? 'Per ritrovi e allenamenti' : 'Per ritrovi'}</option>
           {data?.conAllenamenti && <option value="allenamenti">Per allenamenti</option>}
           <option value="nome">Per nome</option>
         </select>
@@ -137,7 +137,7 @@ export default function ClassificaPage() {
                 <th>Atleta</th>
                 <th className={styles.thCenter}>Punti</th>
                 <th className={styles.thCenter}>Gare</th>
-                <th className={styles.thCenter}>Ritrovi</th>
+                <th className={styles.thCenter}>{data.ritroviConAllenamenti ? 'Ritrovi/All.' : 'Ritrovi'}</th>
                 {data.conAllenamenti && <th className={styles.thCenter}>Allen.</th>}
                 <th className={styles.thBar}>Verso {SOGLIA_GRATUITO} Pt</th>
               </tr>

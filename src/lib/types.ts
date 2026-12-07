@@ -15,4 +15,5 @@ export interface Classifica {
   inPartenza?: boolean       // tab della stagione non ancora disponibile
   nonDisponibile?: boolean   // foglio non raggiungibile
   conAllenamenti?: boolean   // il foglio ha la colonna degli allenamenti collettivi
+  ritroviConAllenamenti?: boolean // la colonna ritrovi conta anche gli allenamenti collettivi
 }
