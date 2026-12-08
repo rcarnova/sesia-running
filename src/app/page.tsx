@@ -195,7 +195,7 @@ export default function HomePage() {
               </ul>
               <p className={styles.iscrivitiNote}>
                 Il tesseramento è valido dal 1 novembre al 31 ottobre.<br />
-                Consigliato il certificato medico sportivo agonistico.
+                Richiesto il certificato medico sportivo agonistico.
               </p>
               <Link href="/societa" className={styles.stepLink}>Convenzioni, partner e shop →</Link>
             </div>
